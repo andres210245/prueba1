@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masmahera – Espacio de Celebraciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6f0;
+    --warm-white: #fff9f3;
+    --coral: #e8604c;
+    --coral-dark: #c94535;
+    --teal: #1a9b8a;
+    --teal-light: #25c4ae;
+    --navy: #1a2639;
+    --gold: #d4a843;
+    --text: #2c2c2c;
+    --text-light: #6b6b6b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(250, 246, 240, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 168, 67, 0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--coral);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--teal); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--coral); }
+  .nav-cta {
+    background: var(--coral);
+    color: #fff !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--coral-dark) !important; color: #fff !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 4rem;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.8rem;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--coral); font-style: italic; }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--coral);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 8px 24px rgba(232, 96, 76, 0.35);
+  }
+  .btn-primary:hover { background: var(--coral-dark); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 2px solid var(--navy);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--navy); color: #fff; }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.08);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--teal);
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-light); letter-spacing: 0.05em; margin-top: 0.15rem; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    animation: fadeIn 0.8s 0.2s ease both;
+  }
+  .hero-img-grid {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+    gap: 4px;
+  }
+  .hero-img-grid .img-top,
+  .hero-img-grid .img-bot {
+    background: #ccc;
+    overflow: hidden;
+  }
+  .hero-img-grid img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .hero-img-grid img:hover { transform: scale(1.04); }
+
+  .hero-badge {
+    position: absolute; bottom: 2rem; left: -1.5rem;
+    background: var(--navy);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    animation: slideIn 0.7s 0.5s ease both;
+  }
+  .hero-badge strong { font-family: 'Playfair Display', serif; font-size: 1.2rem; display: block; color: var(--gold); }
+
+  /* ─── STRIP ─── */
+  .strip {
+    background: var(--coral);
+    color: #fff;
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .strip-inner {
+    display: inline-flex; gap: 4rem;
+    animation: marquee 20s linear infinite;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  }
+  .strip-inner span::before { content: "✦  "; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--teal); font-weight: 500; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--text-light); line-height: 1.7; max-width: 520px; }
+
+  /* ─── FEATURES ─── */
+  #features { background: var(--warm-white); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .feature-card {
+    background: var(--cream);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  }
+  .feature-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .feature-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ─── ABOUT ─── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 6rem 4rem;
+  }
+  .about-img {
+    border-radius: 2rem;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #ddd;
+    position: relative;
+  }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26, 155, 138, 0.15), transparent);
+    pointer-events: none;
+  }
+  .about-accent {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(26,155,138,0.1);
+    color: var(--teal);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .about-content .section-title { margin-bottom: 1rem; }
+  .about-content p { font-size: 0.95rem; color: var(--text-light); line-height: 1.8; margin-bottom: 1rem; }
+  .about-detail {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.88rem; color: var(--text);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .about-detail:last-of-type { border-bottom: none; }
+  .about-detail .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: var(--navy); color: #fff; }
+  #reviews .section-label { color: var(--gold); }
+  #reviews .section-title { color: #fff; }
+  .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .rating-sub { color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-top: 0.3rem; }
+  .reviews-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1.2rem;
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.1); }
+  .review-card .stars { font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .review-card p { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 1rem; }
+  .reviewer { font-size: 0.8rem; color: rgba(255,255,255,0.4); font-weight: 500; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 6rem 4rem;
+  }
+  .contact-info .section-title { margin-bottom: 1.5rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: var(--coral);
+    border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item h4 { font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+  .contact-item p { font-size: 0.9rem; color: var(--text-light); line-height: 1.5; }
+  .contact-form {
+    background: var(--cream);
+    border-radius: 2rem;
+    padding: 2.5rem;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-light); display: block; margin-bottom: 0.4rem; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 0.75rem;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--teal); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-form {
+    width: 100%;
+    background: var(--coral);
+    color: #fff;
+    border: none;
+    padding: 0.9rem;
+    border-radius: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-form:hover { background: var(--coral-dark); transform: translateY(-1px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #fff; font-weight: 700; }
+  footer .logo span { color: var(--coral); }
+  footer p { font-size: 0.82rem; }
+  footer a { color: var(--teal-light); text-decoration: none; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { height: 320px; }
+    .hero-left { padding: 3rem 1.5rem; }
+    #about, #contact { grid-template-columns: 1fr; gap: 2rem; }
+    section { padding: 4rem 1.5rem; }
+    #about, #contact { padding: 4rem 1.5rem; }
+    .reviews-layout { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mas<span>mahera</span></div>
+  <ul>
+    <li><a href="#features">Espacios</a></li>
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#reviews">Opiniones</a></li>
+    <li><a href="#contact" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-tag">📍 Ajalvir, Madrid</span>
+    <h1 class="hero-title">Tu celebración<br><span class="accent">perfecta</span><br>empieza aquí</h1>
+    <p class="hero-subtitle">Un espacio amplio, equipado y lleno de color para que tus eventos infantiles sean inolvidables. Fiestas de cumpleaños, celebraciones familiares y mucho más.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Reservar ahora</a>
+      <a href="tel:601226408" class="btn-secondary">📞 Llamar</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.1★</div>
+        <div class="stat-label">Valoración Google</div>
+      </div>
+      <div>
+        <div class="stat-num">316</div>
+        <div class="stat-label">Reseñas verificadas</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Espacio exclusivo</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="img-top">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80" alt="Fiesta infantil colorida">
+      </div>
+      <div class="img-bot">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Celebración niños">
+      </div>
+    </div>
+    <div class="hero-badge">
+      <strong>¡Abierto hoy!</strong>
+      Hasta las 21:00 h
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>Parque de bolas</span><span>Camas elásticas</span><span>Futbolín</span>
+    <span>Bola de discoteca</span><span>Música en vivo</span><span>Cocina equipada</span>
+    <span>Baños completos</span><span>Calefacción</span><span>Parking cercano</span>
+    <span>Parque de bolas</span><span>Camas elásticas</span><span>Futbolín</span>
+    <span>Bola de discoteca</span><span>Música en vivo</span><span>Cocina equipada</span>
+    <span>Baños completos</span><span>Calefacción</span><span>Parking cercano</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div style="text-align:center; margin-bottom: 1rem;">
+    <div class="section-label">Lo que ofrecemos</div>
+    <h2 class="section-title" style="max-width:500px; margin: 0 auto 1rem;">Todo lo que necesitas en un solo espacio</h2>
+    <p class="section-sub" style="margin: 0 auto; text-align:center;">Un local espacioso y completamente equipado para que solo tengas que pensar en disfrutar.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🎳</span>
+      <h3>Parque de bolas</h3>
+      <p>Zona de juego multicolor perfecta para que los más pequeños se diviertan sin parar.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎵</span>
+      <h3>Música & Ambiente</h3>
+      <p>Sistema de sonido con música a todo volumen y bola de discoteca para crear la mejor atmósfera.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚽</span>
+      <h3>Futbolín</h3>
+      <p>Futbolín profesional incluido para que adultos y niños compitan en diversión.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🏃</span>
+      <h3>Camas elásticas</h3>
+      <p>Zona de saltos para liberar energía y que los niños se lo pasen en grande.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🍽️</span>
+      <h3>Cocina equipada</h3>
+      <p>Microondas, congelador y frigorífico disponibles para que traigas tu propia comida.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🧼</span>
+      <h3>Limpieza sencilla</h3>
+      <p>Normas fáciles: recoge lo básico (15-20 min) y nosotros nos ocupamos del resto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80" alt="Interior Masmahera">
+  </div>
+  <div class="about-content">
+    <span class="about-accent">⭐ Más de 316 familias satisfechas</span>
+    <div class="section-label">Sobre Masmahera</div>
+    <h2 class="section-title">Un espacio pensado para ti</h2>
+    <p>Somos un local de eventos privado en Ajalvir, Madrid, especializado en fiestas infantiles y celebraciones familiares. Nuestro objetivo es que llegues, disfrutes y te vayas con el mejor recuerdo.</p>
+    <p>Bea y el equipo de Masmahera se encargan de que todo esté perfecto antes de tu llegada, y de que la experiencia sea tan sencilla como memorable.</p>
+    <div class="about-detail"><div class="dot"></div> Carretera de Cobeña km 1,100 – Ajalvir, Madrid</div>
+    <div class="about-detail"><div class="dot"></div> Abierto todos los días · Cierra a las 21:00 h</div>
+    <div class="about-detail"><div class="dot"></div> Teléfono: 601 22 64 08</div>
+    <div class="about-detail"><div class="dot"></div> Fianza devuelta sin problemas tras el evento</div>
+    <div class="about-detail"><div class="dot"></div> Capacidad para 30+ personas</div>
+    <br>
+    <a href="tel:601226408" class="btn-primary" style="display:inline-block; text-decoration:none;">Contactar ahora</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-label">Opiniones reales</div>
+  <div class="reviews-layout">
+    <div>
+      <div class="rating-big">4.1</div>
+      <div class="stars">★★★★☆</div>
+      <div class="rating-sub">316 reseñas en Google Maps</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Celebramos el cumpleaños con 30 personas y lo pasamos genial. El futbolín, la bola de discoteca, la música a todo volumen… El local es amplio y tiene de todo. ¡Totalmente recomendable!</p>
+        <span class="reviewer">— Cliente verificado</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Bea es una persona muy simpática y profesional. Las normas de limpieza son fáciles y nos devolvieron la fianza sin problema. Una experiencia que repetiré sin duda.</p>
+        <span class="reviewer">— Cliente verificado</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Local espectacular, muy bien equipado. La calefacción en 10 minutos calienta perfectamente. Los niños disfrutaron muchísimo con el parque de bolas y las camas elásticas.</p>
+        <span class="reviewer">— Cliente verificado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-label">Reservas & Contacto</div>
+    <h2 class="section-title">Reserva tu<br>celebración</h2>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <h4>Dirección</h4>
+        <p>Carr de Cobeña, km 1, 100<br>28864 Ajalvir, Madrid</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <h4>Teléfono</h4>
+        <p><a href="tel:601226408" style="color:var(--coral); text-decoration:none;">601 22 64 08</a></p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <h4>Horario</h4>
+        <p>Todos los días<br>Abierto · Cierra a las 21:00 h</p>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3>Solicitar disponibilidad</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="tel" placeholder="6XX XXX XXX">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Fecha del evento</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Nº de personas</label>
+        <input type="number" placeholder="Ej: 25" min="1">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Tipo de evento</label>
+      <select>
+        <option value="">Selecciona una opción</option>
+        <option>Cumpleaños infantil</option>
+        <option>Celebración familiar</option>
+        <option>Reunión de amigos</option>
+        <option>Otro evento</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mensaje (opcional)</label>
+      <textarea placeholder="Cuéntanos más sobre tu celebración…"></textarea>
+    </div>
+    <button class="btn-form" onclick="alert('¡Gracias! Nos pondremos en contacto contigo pronto.')">Enviar solicitud →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Mas<span>mahera</span></div>
+  <p>© 2024 Masmahera · Ajalvir, Madrid · <a href="tel:601226408">601 22 64 08</a></p>
+  <p>Hecho con ❤️ para celebrar juntos</p>
+</footer>
+
+</body>
+</html>
